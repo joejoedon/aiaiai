@@ -10,6 +10,7 @@ This branch (`project/search-agent`) demonstrates how to build search agents usi
 - Use LangChain's built-in tool integrations
 - Implement structured outputs with Pydantic models
 
+
 ## Commits Overview
 
 | # | Commit | Title | What You'll Learn | Key Changes |
