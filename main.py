@@ -8,7 +8,9 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
-from langchain_tavily import TavilySearch
+# from langchain_tavily import TavilySearch
+from langchain_ollama import ChatOllama
+
 
 
 class Source(BaseModel):
@@ -26,9 +28,14 @@ class AgentResponse(BaseModel):
     )
 
 
-llm = ChatOpenAI(model="gpt-5")
-tools = [TavilySearch()]
-agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
+
+model = ChatOllama(
+    model="gpt-oss",
+    validate_model_on_init=True,
+    temperature=0.8,
+    num_predict=256,)
+# tools = [TavilySearch()]
+agent = create_agent(model=model, response_format=AgentResponse)
 
 
 def main():
